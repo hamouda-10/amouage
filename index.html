@@ -1,84 +1,314 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أمواج | أطلس العطر العُماني</title>
-<meta name="description" content="أربعة عطور من دار أمواج العُمانية. اكتشف كيف تتغيّر النوتات على البشرة وقارن اختياراتك.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أمواج | دار العطر العُماني والمتجر الرسمي بمصر</title>
+<meta name="description" content="استكشف أربعة عطور أيقونية من دار أمواج العُمانية بالتمرير التفاعلي، وتسوّق تشكيلة العطور الفاخرة بأسعار مصرية مع خيارات دفع محلية متنوعة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" href="Alexandria3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="amouage10.jpg" as="image">
-<link rel="stylesheet" href="style.css"><script defer src="gsap.min.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="gsap.min.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
+<header class="site-header" id="site-header">
+  <a href="#showcase" class="logo" aria-label="أمواج - الرئيسية">
+    <img src="amouage.svg" alt="أمواج">
+  </a>
+  <nav aria-label="التنقل الرئيسي">
+    <a href="#showcase" data-nav="showcase" class="is-active">المجموعة</a>
+    <a href="#shop-section" data-nav="shop-section">المتجر</a>
+    <a href="#atlas" data-nav="atlas">دليل العطور</a>
+    <a href="#house" data-nav="house">الدار</a>
+  </nav>
+  <button class="cart-trigger" id="open-cart" type="button" aria-label="فتح سلة التسوق">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 7h12l1 13H5L6 7Z"/>
+      <path d="M9 7a3 3 0 0 1 6 0"/>
+    </svg>
+    <span>السلة</span>
+    <b id="cart-count">٠</b>
+  </button>
+</header>
+
 <main>
-<section class="story" id="home">
-  <div class="float" aria-hidden="true"><div id="stage"><div id="bottle"></div></div></div>
-  <section class="hero">
-    <div class="surface"></div>
-    <header>
-      <nav><a href="#layers">الطبقات</a><a href="#atlas">دليل العطور</a><a href="#house">الدار</a></nav>
-      <a href="#home" class="logo"><img src="amouage.svg" alt="أمواج"></a>
-      <button class="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5Z"/></svg> مفكّرتي <b id="count">٠</b></button>
-    </header>
-    <div class="opening">
-      <div class="wheel" role="group" aria-label="اسحب للتنقل بين العطور">
-        <div class="orbit"></div><div id="botanical"></div><div class="lace"></div>
-        <svg class="roundtext" viewBox="0 0 500 500" aria-hidden="true">
-          <defs><path id="toparc" d="M 250,250 m -222,0 a 222,222 0 1,1 444,0 a 222,222 0 1,1 -444,0"/></defs>
-          <text><textPath href="#toparc" textLength="1395" direction="ltr">THE HOUSE OF AMOUAGE   ✧   MUSCAT   ✧   SULTANATE OF OMAN   ✧   SINCE 1983   ✧   THE HOUSE OF AMOUAGE   ✧   MUSCAT   ✧   SULTANATE OF OMAN   ✧   SINCE 1983   ✧   </textPath></text>
-        </svg>
+  <!-- Scroll-driven 4-product hero showcase -->
+  <section class="showcase" id="showcase" aria-label="العطور الأربعة الأيقونية">
+    <div class="showcase-sticky">
+      <div class="surface" aria-hidden="true"></div>
+
+      <div class="showcase-inner">
+        <div class="wheel-stage">
+          <button type="button" class="wheel-arrow wheel-prev" id="wheel-prev" aria-label="العطر السابق">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+
+          <div class="wheel" role="group" aria-label="اسحب أو استخدم الأسهم للتنقل بين العطور">
+            <div class="orbit">
+              <div class="orbit-sheen" aria-hidden="true"></div>
+            </div>
+            <!-- Ornamental geometric ring (pure SVG lines, zero broken textPath) -->
+            <svg class="ornament-ring" viewBox="0 0 500 500" aria-hidden="true">
+              <circle cx="250" cy="250" r="241" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.45"/>
+              <circle cx="250" cy="250" r="212" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 6" opacity="0.5"/>
+              <g fill="currentColor" opacity="0.72">
+                <polygon points="250,18 254,24 260,28 254,32 250,38 246,32 240,28 246,24"/>
+                <polygon points="250,462 254,468 260,472 254,476 250,482 246,476 240,472 246,468"/>
+                <polygon points="18,250 24,254 28,260 32,254 38,250 32,246 28,240 24,246"/>
+                <polygon points="462,250 468,254 472,260 476,254 482,250 476,246 472,240 468,246"/>
+                <circle cx="94" cy="94" r="2.2"/>
+                <circle cx="406" cy="94" r="2.2"/>
+                <circle cx="94" cy="406" r="2.2"/>
+                <circle cx="406" cy="406" r="2.2"/>
+              </g>
+            </svg>
+            <!-- Perfectly shaped joined Arabic Ruq'ah compass inscriptions -->
+            <span class="ring-label ring-top" aria-hidden="true">دار أمواج العُمانية</span>
+            <span class="ring-label ring-bottom" aria-hidden="true">مسقط · منذ ١٩٨٣</span>
+            <div class="lace"></div>
+            <div class="botanical-clip">
+              <div id="botanical"></div>
+            </div>
+            <div class="mist-layer" id="mist-layer" aria-hidden="true"></div>
+            <div class="hero-bottle-wrap" id="hero-bottle-wrap" aria-hidden="true">
+              <div id="stage"><div id="bottle"></div></div>
+            </div>
+            <!-- Live interactive note popover -->
+            <div class="note-popover" id="note-popover" role="dialog" aria-live="polite" hidden>
+              <button type="button" class="note-popover-close" id="note-popover-close" aria-label="إغلاق">×</button>
+              <strong id="note-popover-title"></strong>
+              <p id="note-popover-desc"></p>
+              <button type="button" class="note-popover-link" id="note-popover-jump">اعرض في الطبقات ←</button>
+            </div>
+          </div>
+
+          <button type="button" class="wheel-arrow wheel-next" id="wheel-next" aria-label="العطر التالي">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="intro" aria-live="polite">
+          <p class="hero-meta">
+            <span id="hero-category"></span>
+            <span aria-hidden="true">·</span>
+            <span id="hero-concentration"></span>
+            <span aria-hidden="true">·</span>
+            <span id="hero-price-inline"></span>
+          </p>
+          <h1 id="hero-title"></h1>
+          <p id="blurb"></p>
+          <div class="heroactions">
+            <button class="pill primary-hero" id="hero-add-cart" type="button">أضف إلى السلة</button>
+            <button class="pill ghost-hero" id="hero-to-layers" type="button">اكتشف الطبقات</button>
+          </div>
+          <div id="choices" aria-label="اختر العطر"></div>
+        </div>
       </div>
-      <div class="intro" aria-live="polite">
-        <p class="latin"><span id="latin" dir="ltr"></span><span>١٠٠ مل</span></p>
-        <h1></h1>
-        <p id="blurb"></p>
-        <div class="heroactions"><button class="pill" id="flag"></button><a href="#layers" class="pill">اكتشف الطبقات</a></div><div id="choices" aria-label="اختيار العطر"></div>
+
+      <!-- Interactive scroll progress rail -->
+      <div class="scroll-rail" aria-label="مؤشر التبديل بالتمرير">
+        <span class="scroll-step-label" id="scroll-step-label">١ / ٤</span>
+        <div class="scroll-dots" id="scroll-dots" role="tablist" aria-label="الانتقال بين العطور الأربعة"></div>
+        <div class="scroll-track" aria-hidden="true">
+          <div class="scroll-fill" id="scroll-fill"></div>
+        </div>
+        <span class="scroll-hint" id="scroll-hint">مرّر أو استخدم الأسهم للتبديل</span>
       </div>
+
+      <div class="scentband" aria-hidden="true"></div>
     </div>
-    <div class="scentband" aria-hidden="true"></div>
   </section>
+
+  <!-- Detailed layers explorer synced to the active flagship scent -->
   <section class="layers" id="layers">
     <div class="descent">
-      <div class="target"><div class="sun"></div><div class="extract"><img src="note0.jpg" alt="اللبان"><span></span></div></div>
+      <div class="target">
+        <div class="sun"></div>
+        <div class="layer-bottle" id="layer-bottle" aria-hidden="true"></div>
+        <div class="extract">
+          <img src="note0.jpg" alt="اللبان" referrerpolicy="no-referrer">
+          <span></span>
+        </div>
+      </div>
       <div class="details">
         <div class="minis" aria-label="غيّر العطر"></div>
         <h2 id="name"></h2>
-        <p class="spec"></p>
+        <p class="spec" id="layer-spec"></p>
+        <div class="size-toggle" id="layer-sizes" role="group" aria-label="اختر الحجم">
+          <button type="button" data-size="50" aria-pressed="false">٥٠ مل</button>
+          <button type="button" data-size="100" aria-pressed="true">١٠٠ مل</button>
+        </div>
+        <div class="scent-meters" id="scent-meters" aria-label="مؤشرات أداء العطر"></div>
         <div id="notes" aria-live="polite"></div>
-        <div class="actions"><button id="save" class="pill"></button><a id="shop" target="_blank" rel="noopener">صفحة العطر</a></div>
-        <button id="compare" hidden></button>
+        <div class="actions">
+          <button id="layer-add-cart" class="pill" type="button">أضف للسلة</button>
+          <button id="layer-quick-view" class="link-btn" type="button">التفاصيل الكاملة</button>
+          <button id="save" class="link-btn" type="button"></button>
+        </div>
       </div>
     </div>
   </section>
-</section>
-<section id="atlas">
-  <div class="booktitle"><h2>أيّ عطر يشبهك؟</h2><p>اختر نفحة من كل طبقة، واكتشف أقرب عطور الدار إلى ذوقك.</p></div>
-  <div class="binding">
-    <div id="leaves" aria-live="polite"></div>
-  </div>
-  <div class="bookmarks"><button id="back">الصفحة السابقة</button><span></span><button id="clear">ابدأ من جديد</button></div>
-</section>
-<div class="ribbon" aria-hidden="true"></div>
-<section class="film">
-  <div class="screen">
-    <video muted playsinline loop preload="auto" poster="amouage24.jpg" aria-label="فيلم غايدنس من دار أمواج">
-      <source media="(max-width: 760px)" src="guidance-mobile.mp4" type="video/mp4">
-      <source src="guidance.mp4" type="video/mp4">
-    </video>
-    <div class="progressfilm"></div><div class="credit"><div><h2>من عالم غايدنس</h2><p>الورد واللّبان والعنبر في قراءة عُمانية.</p></div><button id="play">شغّل الفيلم</button></div>
-  </div>
-</section>
-<section id="house">
-  <div class="about"><h2>من مسقط، منذ ١٩٨٣</h2><p>تأسّست دار أمواج في سلطنة عُمان. وفي مصنعها بمسقط، يفتح مركز الزوّار أبوابه لقصص العطّارين ومقتنيات الدار.</p></div>
-  <div class="gallery">
-    <button aria-pressed="true"><img loading="lazy" src="visitor12.jpg" alt=""><span>قاعة العطور</span></button>
-    <button aria-pressed="false"><img loading="lazy" src="visitor13.jpg" alt=""><span>المقتنيات</span></button>
-    <button aria-pressed="false"><img loading="lazy" src="visitor15.jpg" alt=""><span>ذاكرة الدار</span></button>
-    <button aria-pressed="false"><img loading="lazy" src="visitor16.jpg" alt=""><span>مساحة العرض</span></button>
-  </div><p class="legend" aria-live="polite"></p>
-  <a class="pill" target="_blank" rel="noopener" href="https://amouage.com/pages/our-visitors-centre">خطّط لزيارة الدار</a>
-</section>
+
+  <!-- Full Luxury Store / Shopping Section in EGP -->
+  <section class="shop-section" id="shop-section" aria-label="متجر عطور أمواج">
+    <div class="shop-header">
+      <div class="shop-title-wrap">
+        <p class="shop-kicker">متجر مصر · الأسعار بالجنيه المصري</p>
+        <h2>مجموعة العطور الفاخرة</h2>
+        <p class="shop-sub">عطور عُمانية أصلية بتركيزات فاخرة. شحن مجاني داخل مصر للطلبات فوق ١٠٬٠٠٠ ج.م، مع خيارات دفع محلية مرنة.</p>
+      </div>
+    </div>
+
+    <div class="shop-toolbar">
+      <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="تصنيف العطور">
+        <button type="button" role="tab" data-cat="all" aria-selected="true">الكل</button>
+        <button type="button" role="tab" data-cat="floral" aria-selected="false">زهرية ونسائية</button>
+        <button type="button" role="tab" data-cat="woody" aria-selected="false">خشبية ورجالية</button>
+        <button type="button" role="tab" data-cat="oriental" aria-selected="false">شرقية وعود</button>
+        <button type="button" role="tab" data-cat="extrait" aria-selected="false">تركيز إكستريت</button>
+      </div>
+      <div class="shop-controls">
+        <label class="search-field" aria-label="ابحث عن عطر">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="shop-search" placeholder="ابحث عن عطر أو نوتة...">
+          <button type="button" id="search-clear" class="search-clear" aria-label="مسح البحث" hidden>×</button>
+        </label>
+        <select id="shop-sort" aria-label="ترتيب المنتجات">
+          <option value="featured">الأكثر طلباً</option>
+          <option value="price-asc">السعر: من الأقل للأعلى</option>
+          <option value="price-desc">السعر: من الأعلى للأقل</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="shop-count" id="shop-count" aria-live="polite"></p>
+    <div class="product-grid" id="product-grid"></div>
+    <div class="empty-state" id="shop-empty" hidden>
+      <p>لم نجد عطراً يطابق بحثك الحالي.</p>
+      <button type="button" class="pill" id="reset-filters">إعادة ضبط البحث</button>
+    </div>
+
+    <div class="payment-strip" aria-label="وسائل الدفع المحلية المتاحة في مصر">
+      <span>وسائل الدفع المتاحة:</span>
+      <div class="payment-methods-text">
+        <span>إنستاباي</span>
+        <span aria-hidden="true">·</span>
+        <span>فودافون كاش</span>
+        <span aria-hidden="true">·</span>
+        <span>فوري باي</span>
+        <span aria-hidden="true">·</span>
+        <span>فيزا وماستركارد وميزة</span>
+        <span aria-hidden="true">·</span>
+        <span>الدفع عند الاستلام</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Fragrance Finder Book -->
+  <section id="atlas">
+    <div class="booktitle">
+      <h2>أيّ عطر يشبهك؟</h2>
+      <p>اختر نفحة من كل طبقة، واكتشف أقرب عطور الدار إلى ذوقك.</p>
+    </div>
+    <div class="binding">
+      <div id="leaves" aria-live="polite"></div>
+    </div>
+    <div class="bookmarks">
+      <button id="back" type="button">الصفحة السابقة</button>
+      <span></span>
+      <button id="clear" type="button">ابدأ من جديد</button>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"></div>
+
+  <!-- Film Section -->
+  <section class="film">
+    <div class="screen">
+      <video muted playsinline loop preload="auto" poster="amouage24.jpg" aria-label="فيلم غايدنس من دار أمواج">
+        <source media="(max-width: 760px)" src="guidance-mobile.mp4" type="video/mp4">
+        <source src="guidance.mp4" type="video/mp4">
+      </video>
+      <div class="film-scrub" id="film-scrub" role="slider" aria-label="شريط تقديم الفيلم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <div class="progressfilm"></div>
+      </div>
+      <div class="credit">
+        <div>
+          <h2>من عالم غايدنس</h2>
+          <p>الورد واللّبان والعنبر في قراءة عُمانية خالدة.</p>
+        </div>
+        <div class="film-controls">
+          <button id="mute-btn" class="mute-btn" type="button" aria-pressed="true" aria-label="تشغيل الصوت">كتم الصوت</button>
+          <button id="play" class="play-btn" type="button">شغّل الفيلم</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- House & Visitors Centre Gallery -->
+  <section id="house">
+    <div class="about">
+      <h2>من مسقط، منذ ١٩٨٣</h2>
+      <p>تأسّست دار أمواج في سلطنة عُمان. وفي مصنعها بمسقط، يفتح مركز الزوّار أبوابه لقصص العطّارين ومقتنيات الدار النادرة.</p>
+    </div>
+    <div class="gallery">
+      <button type="button" aria-pressed="true"><img loading="lazy" src="visitor12.jpg" alt="قاعة العطور" referrerpolicy="no-referrer"><span>قاعة العطور</span></button>
+      <button type="button" aria-pressed="false"><img loading="lazy" src="visitor13.jpg" alt="المقتنيات" referrerpolicy="no-referrer"><span>المقتنيات</span></button>
+      <button type="button" aria-pressed="false"><img loading="lazy" src="visitor15.jpg" alt="ذاكرة الدار" referrerpolicy="no-referrer"><span>ذاكرة الدار</span></button>
+      <button type="button" aria-pressed="false"><img loading="lazy" src="visitor16.jpg" alt="مساحة العرض" referrerpolicy="no-referrer"><span>مساحة العرض</span></button>
+    </div>
+    <p class="legend" aria-live="polite"></p>
+    <button type="button" class="pill" id="open-visit">احجز جولة أو استشارة عطرية</button>
+  </section>
 </main>
-<footer><a href="#home" class="logo"><img src="amouage.svg" alt="أمواج"></a><a href="https://amouage.com/pages/store-locator" target="_blank" rel="noopener">متاجر أمواج</a><span>تصوّر مستقل غير رسمي. الأسعار بالدولار الأمريكي وقد تتغيّر.</span></footer>
-<dialog id="drawer"><div class="head"><h2>مفكّرة العطر</h2><form method="dialog"><button aria-label="إغلاق">×</button></form></div>
-<div id="saved"></div>
-<form method="dialog"><button class="pill">العودة للعطور</button></form></dialog>
-</body></html>
+
+<footer>
+  <a href="#showcase" class="logo"><img src="amouage.svg" alt="أمواج"></a>
+  <div class="footer-links">
+    <a href="#showcase">المجموعة</a>
+    <a href="#shop-section">متجر مصر</a>
+    <a href="#atlas">دليل العطور</a>
+    <button type="button" id="footer-visit-btn" class="footer-link-btn">حجز استشارة</button>
+  </div>
+  <span>عرض وتجربة تسوّق تجريبية غير رسمية. الأسعار بالجنيه المصري ولا تُرسل مدفوعات حقيقية.</span>
+</footer>
+
+<!-- Product Quick-View Modal -->
+<dialog id="product-modal" class="product-modal" aria-labelledby="modal-title">
+  <button class="modal-close" type="button" id="close-product-modal" aria-label="إغلاق">×</button>
+  <div class="modal-body" id="modal-body"></div>
+</dialog>
+
+<!-- Interactive Visit & Fragrance Consultation Booking Modal -->
+<dialog id="visit-modal" class="product-modal visit-modal" aria-labelledby="visit-title">
+  <button class="modal-close" type="button" id="close-visit-modal" aria-label="إغلاق">×</button>
+  <div class="visit-content" id="visit-content"></div>
+</dialog>
+
+<!-- Unified Cart / Favorites / Orders / Checkout Slide-Over Drawer -->
+<dialog id="drawer" class="side-drawer" aria-label="سلة التسوق والطلبات">
+  <div class="drawer-head">
+    <h2 id="drawer-title">سلة التسوق</h2>
+    <button type="button" class="drawer-close" id="close-drawer" aria-label="إغلاق">×</button>
+  </div>
+
+  <div class="drawer-tabs" id="drawer-tabs" role="tablist" aria-label="أقسام السلة">
+    <button type="button" role="tab" data-tab="cart" aria-selected="true">السلة (<span id="tab-cart-count">٠</span>)</button>
+    <button type="button" role="tab" data-tab="favorites" aria-selected="false">المفضلة (<span id="tab-fav-count">٠</span>)</button>
+    <button type="button" role="tab" data-tab="orders" aria-selected="false">طلباتي (<span id="tab-orders-count">٠</span>)</button>
+  </div>
+
+  <div class="drawer-content" id="drawer-content"></div>
+</dialog>
+
+<!-- Rich non-blocking toast feedback with action button -->
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <span id="toast-text"></span>
+  <button type="button" id="toast-action" class="toast-action" hidden></button>
+</div>
+</body>
+</html>
